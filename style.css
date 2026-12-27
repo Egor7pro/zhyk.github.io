@@ -1083,3 +1083,28 @@ body[data-tab="fd"] .fbg { opacity: 1; }
   .fr b { font-size: 40px; }
   .it.f small { font-size: 12px; }
 }
+/* --- Тост-уведомление --- */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(90px + env(safe-area-inset-bottom, 0px));
+  transform: translate(-50%, 16px);
+  opacity: 0;
+  background: linear-gradient(135deg, var(--ac), color-mix(in srgb, var(--ac) 80%, #000 12%));
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: 14px;
+  font-weight: 600;
+  font-size: 15px;
+  box-shadow: var(--sh-2);
+  z-index: 70;
+  pointer-events: none;
+  max-width: calc(100% - 40px);
+  text-align: center;
+  transition: opacity .3s, transform .3s cubic-bezier(.3,1.2,.4,1);
+}
+
+.toast.sh {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}

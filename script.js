@@ -8,6 +8,7 @@ function pd(s){var a=s.split("-");return new Date(+a[0],+a[1]-1,+a[2])}
 function add(s,n){var d=pd(s);d.setDate(d.getDate()+n);return ds(d)}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function toast(msg){var t=document.createElement("div");t.className="toast";t.textContent=msg;document.body.appendChild(t);setTimeout(function(){t.classList.add("sh")},10);setTimeout(function(){t.classList.remove("sh");setTimeout(function(){t.remove()},300)},2400)}
 var TODAY=ds(new Date()),cur=TODAY;
 /* Планер */
 function drawT(){var g=new Date().getHours();$("gr").textContent=(g<6?"Доброй ночи":g<12?"Доброе утро":g<18?"Добрый день":"Добрый вечер")+"!";
@@ -68,7 +69,7 @@ if(!(a>0&&h>0&&w>0)){r.innerHTML='<p>Заполните возраст, рост
 var bmr=10*w+6.25*h-5*a+(p.s==="f"?-161:5),tg=Math.max(1200,Math.round((bmr*(+p.k||1.2)+(+p.g||0))/10)*10),b=w/Math.pow(h/100,2),cat=b<18.5?"недостаточный вес":b<25?"нормальный вес":b<30?"избыточный вес":"ожирение";
 r.innerHTML='<div class="pm"><span>ИМТ</span><b>'+b.toFixed(1)+' · '+cat+'</b></div><div class="pm"><span>Рекомендуемая норма</span><b>'+tg+' ккал</b></div><button class="btn" style="margin-top:10px" data-t="'+tg+'">Применить как цель</button>'}
 $("psv").onclick=function(){if(!S.prof)S.prof={};S.prof.n=$("pn").value.trim();S.prof.s=$("ps").value;S.prof.a=$("pa").value;S.prof.h=$("ph").value;S.prof.w=$("pw").value;S.prof.k=$("pk").value;S.prof.g=$("pg").value;save();loadP();var s=$("svd");s.textContent="Сохранено ✓";setTimeout(function(){s.textContent=""},2500)};
-$("pres").onclick=function(e){var t=e.target.dataset.t;if(!t)return;S.goal=+t;save();drawD();loadP();e.target.textContent="Цель обновлена ✓"};
+$("pres").onclick=function(e){var t=e.target.dataset.t;if(!t)return;S.goal=+t;save();drawD();loadP();e.target.textContent="Цель обновлена ✓";toast("Цель применена: "+S.goal+" ккал в день");try{navigator.vibrate&&navigator.vibrate(30)}catch(x){}clearTimeout($("pres").bt);$("pres").bt=setTimeout(function(){e.target.textContent="Применить как цель"},2500)};
 var rt;$("rst").onclick=function(){var b=$("rst");if(b.dataset.s){S={tasks:[],habits:[],focus:{},items:[],goal:2000,prof:{},water:{},weights:[]};save();render();loadP();b.textContent="Очистить все данные";delete b.dataset.s;return}b.dataset.s=1;b.textContent="Нажмите ещё раз для подтверждения";clearTimeout(rt);rt=setTimeout(function(){b.textContent="Очистить все данные";delete b.dataset.s},4000)};
 /* Навигация */
 function sub(v,s){var e=$(v);e.querySelectorAll(".sg button").forEach(function(b){b.classList.toggle("on",b.dataset.s===s)});e.querySelectorAll(".sv").forEach(function(x){x.classList.toggle("on",x.id===s)});go(v.slice(2))}
